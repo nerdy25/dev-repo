@@ -1,24 +1,34 @@
+name: CI Pipeline
+
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
       - name: Run a one-line script
-        run: echo Hello, world!
+        run: echo "Hello, World!"
+
       - name: Run a multi-line script
         run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
-test:
-  runs-on: ubuntu-latest
-  steps:
-    - name: Check Uptime
-      run: uptime
-    - name: Cpu info
-      run: nproc
-    - name: kernel info
-      run: uname -r
+          echo "Add other actions to build,"
+          echo "test, and deploy your project."
+
+  test:              # ✅ test is now properly nested inside jobs
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Check Uptime
+        run: uptime
+
+      - name: CPU Info
+        run: nproc
+
+      - name: Kernel Info
+        run: uname -r
