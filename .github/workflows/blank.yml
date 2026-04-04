@@ -20,9 +20,9 @@ jobs:
           echo "Add other actions to build,"
           echo "test, and deploy your project."
 
-  test:              # ✅ test is now properly nested inside jobs
-    runs-on: ubuntu-latest
+  test:       
     needs: build
+    runs-on: ubuntu-latest
     steps:
       - name: Check Uptime
         run: uptime
